@@ -1,32 +1,81 @@
-<!-- МОДАЛЬНОЕ ОКНО ОПЛАТЫ В СТИЛЕ EASYDONATE -->
-<div id="deposit-modal" class="modal" style="display: none;">
-    <div class="modal-content">
-        <span class="close-modal" onclick="closeDepositModal()">&times;</span>
-        <div class="modal-header">
-            <h3>Оформление заказа</h3>
-            <p>Вы приобретаете: <span id="modal-product-name" style="color: #b55fe6; font-weight: bold;">Товар</span></p>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZENSKY — Магазин честного доната</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://googleapis.com" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">ZENSKY<span>.RU</span></div>
+        <div class="nav-links">
+            <a href="#" class="active">Главная</a>
+            <a href="#">Правила</a>
+            <a href="#">Контакты</a>
         </div>
-        
-        <form onsubmit="handlePaymentSubmit(event)">
-            <div class="input-block">
-                <label>Ваш никнейм на сервере *</label>
-                <input type="text" id="player-nickname" placeholder="Введите ваш ник" required>
-            </div>
+        <div class="user-balance">
+            Баланс: <span id="balance">0</span> руб.
+        </div>
+    </header>
 
-            <div class="input-block">
-                <label>Промокод / Купон (если есть)</label>
-                <input type="text" id="promo-code" placeholder="Введите промокод">
+    <main class="container">
+        <!-- Кнопки выбора игровых режимов как на ReallyWorld -->
+        <div class="rw-modes-nav">
+            <div class="rw-modes-left">
+                <h2>Магазин привилегий</h2>
             </div>
-
-            <div class="payment-methods-label">Выбранный способ оплаты:</div>
-            <div class="method-card active">
-                <div class="sbp-icon" style="background: linear-gradient(135deg, #1b004a, #d10056); padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 900; color: white; margin-right: 10px;">СБП</div>
-                <div class="method-title" style="font-weight: bold; color: #fff;">Система Быстрых Платежей</div>
+            <div class="rw-modes-right">
+                <button class="mode-btn active">ГРИФ. ВЫЖИВАНИЕ</button>
+                <button class="mode-btn">АНАРХИЯ</button>
+                <button class="mode-btn">СТО</button>
             </div>
+        </div>
 
-            <button type="submit" class="easydonate-submit-btn" style="width: 100%; padding: 15px; background: #b55fe6; border: none; border-radius: 12px; color: white; font-weight: 800; font-size: 16px; margin-top: 25px; cursor: pointer; box-shadow: 0 4px 15px rgba(181,95,230,0.3);">
-                Оплатить <span id="modal-total-price">0</span> ₽
-            </button>
-        </form>
+        <section class="shop-section">
+            <h3 class="section-subtitle">Доступные привилегии</h3>
+            <div class="products-grid" id="rub-products">
+                <!-- Карточки автоматически генерируются через script.js -->
+            </div>
+        </section>
+    </main>
+
+    <!-- МОДАЛЬНОЕ ОКНО ОПЛАТЫ EASYDONATE -->
+    <div id="deposit-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeDepositModal()">&times;</span>
+            <div class="modal-header">
+                <h3>Оформление заказа</h3>
+                <p>Вы приобретаете: <span id="selected-product-name" style="color:#b55fe6; font-weight:bold;">Товар</span></p>
+            </div>
+            
+            <form onsubmit="handlePaymentSubmit(event)">
+                <div class="input-block">
+                    <label>Ваш никнейм на сервере *</label>
+                    <input type="text" id="player-nickname" placeholder="Введите ник" required>
+                </div>
+
+                <div class="input-block">
+                    <label>Промокод / Купон (если есть)</label>
+                    <input type="text" id="promo-code" placeholder="Введите промокод">
+                </div>
+
+                <div class="payment-methods-label">Способ оплаты:</div>
+                <div class="method-card active">
+                    <span class="sbp-badge">СБП</span>
+                    <div class="method-title">Система Быстрых Платежей</div>
+                </div>
+
+                <button type="submit" class="easydonate-submit-btn">
+                    Оплатить <span id="modal-total-price">0</span> ₽
+                </button>
+            </form>
+        </div>
     </div>
-</div>
+
+    <div id="toast" class="toast-notification" style="display: none;"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
