@@ -1,72 +1,32 @@
-<!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zensky — Магазин привилегий</title>
-<link rel="stylesheet" href="style.css">
+<!-- МОДАЛЬНОЕ ОКНО ОПЛАТЫ В СТИЛЕ EASYDONATE -->
+<div id="deposit-modal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeDepositModal()">&times;</span>
+        <div class="modal-header">
+            <h3>Оформление заказа</h3>
+            <p>Вы приобретаете: <span id="modal-product-name" style="color: #b55fe6; font-weight: bold;">Товар</span></p>
+        </div>
+        
+        <form onsubmit="handlePaymentSubmit(event)">
+            <div class="input-block">
+                <label>Ваш никнейм на сервере *</label>
+                <input type="text" id="player-nickname" placeholder="Введите ваш ник" required>
+            </div>
 
-</head>
-<body>
-<header class="header">
-  <nav class="nav">
-    <a class="logo" href="#"><span class="logo-mark">zk</span><span>ZENSKY</span></a>
-    <div class="navlinks">
-      <a href="#privileges">Привилегии</a><a href="#about">О проекте</a><a href="#support">Поддержка</a>
+            <div class="input-block">
+                <label>Промокод / Купон (если есть)</label>
+                <input type="text" id="promo-code" placeholder="Введите промокод">
+            </div>
+
+            <div class="payment-methods-label">Выбранный способ оплаты:</div>
+            <div class="method-card active">
+                <div class="sbp-icon" style="background: linear-gradient(135deg, #1b004a, #d10056); padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 900; color: white; margin-right: 10px;">СБП</div>
+                <div class="method-title" style="font-weight: bold; color: #fff;">Система Быстрых Платежей</div>
+            </div>
+
+            <button type="submit" class="easydonate-submit-btn" style="width: 100%; padding: 15px; background: #b55fe6; border: none; border-radius: 12px; color: white; font-weight: 800; font-size: 16px; margin-top: 25px; cursor: pointer; box-shadow: 0 4px 15px rgba(181,95,230,0.3);">
+                Оплатить <span id="modal-total-price">0</span> ₽
+            </button>
+        </form>
     </div>
-    <div class="spacer"></div>
-    <div class="server">Онлайн: <b>8593 / 15000</b></div>
-  </nav>
-</header>
-
-<main>
-<section class="hero">
-  <div class="hero-box">
-    <div class="hero-content">
-      <div class="kicker">ZENSKY • НОВОЕ ПОКОЛЕНИЕ</div>
-      <h1>НАЧАЛО НОВОЙ ЭРЫ</h1>
-      <p>Открой для себя уникальные привилегии, бонусы и новые возможности. Всё необходимое — в одном магазине.</p>
-      <a class="btn" href="#privileges">Открыть магазин →</a>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="privileges">
-  <div class="section-head">
-    <div><h2>Магазин привилегий</h2><div class="sub">13 привилегий ZENSKY — все цены не выше 2000 ₽</div></div>
-  </div>
-  <div class="grid">
-    <article class="card"><img src="assets/god.jpg" alt="WITHER"><div class="card-body"><div class="card-row"><div class="name">WITHER</div><div class="price">1999 ₽</div></div><div class="desc">Максимальный набор возможностей</div><button class="buy" data-name="WITHER">Купить</button></div></article>
-    <article class="card"><img src="assets/dragon.jpg" alt="OVERLORD"><div class="card-body"><div class="card-row"><div class="name">OVERLORD</div><div class="price">1799 ₽</div></div><div class="desc">Редкий статус и расширенные команды</div><button class="buy" data-name="OVERLORD">Купить</button></div></article>
-    <article class="card"><img src="assets/imperator.jpg" alt="KING"><div class="card-body"><div class="card-row"><div class="name">KING</div><div class="price">1599 ₽</div></div><div class="desc">Королевские бонусы и возможности</div><button class="buy" data-name="KING">Купить</button></div></article>
-    <article class="card"><img src="assets/helper.jpg" alt="GUARD"><div class="card-body"><div class="card-row"><div class="name">GUARD</div><div class="price">1399 ₽</div></div><div class="desc">Защита и дополнительные команды</div><button class="buy" data-name="GUARD">Купить</button></div></article>
-    <article class="card"><img src="assets/magister.jpg" alt="D.ADMIN"><div class="card-body"><div class="card-row"><div class="name">D.ADMIN</div><div class="price">1199 ₽</div></div><div class="desc">Расширенный административный набор</div><button class="buy" data-name="D.ADMIN">Купить</button></div></article>
-    <article class="card"><img src="assets/overlord.jpg" alt="SERVER"><div class="card-body"><div class="card-row"><div class="name">SERVER</div><div class="price">999 ₽</div></div><div class="desc">Особые серверные возможности</div><button class="buy" data-name="SERVER">Купить</button></div></article>
-    <article class="card"><img src="assets/ninja.jpg" alt="STAFF"><div class="card-body"><div class="card-row"><div class="name">STAFF</div><div class="price">899 ₽</div></div><div class="desc">Инструменты для команды проекта</div><button class="buy" data-name="STAFF">Купить</button></div></article>
-    <article class="card"><img src="assets/god.jpg" alt="LUXURY"><div class="card-body"><div class="card-row"><div class="name">LUXURY</div><div class="price">799 ₽</div></div><div class="desc">Премиальный набор бонусов</div><button class="buy" data-name="LUXURY">Купить</button></div></article>
-    <article class="card"><img src="assets/dragon.jpg" alt="PRAVITEL"><div class="card-body"><div class="card-row"><div class="name">PRAVITEL</div><div class="price">699 ₽</div></div><div class="desc">Статус правителя и дополнительные функции</div><button class="buy" data-name="PRAVITEL">Купить</button></div></article>
-    <article class="card"><img src="assets/imperator.jpg" alt="CUSTOMDONATE"><div class="card-body"><div class="card-row"><div class="name">CUSTOMDONATE</div><div class="price">599 ₽</div></div><div class="desc">Уникальный кастомный донат</div><button class="buy" data-name="CUSTOMDONATE">Купить</button></div></article>
-    <article class="card"><img src="assets/helper.jpg" alt="PHANTOM"><div class="card-body"><div class="card-row"><div class="name">PHANTOM</div><div class="price">499 ₽</div></div><div class="desc">Скрытность и особые эффекты</div><button class="buy" data-name="PHANTOM">Купить</button></div></article>
-    <article class="card"><img src="assets/magister.jpg" alt="LITE OP"><div class="card-body"><div class="card-row"><div class="name">LITE OP</div><div class="price">299 ₽</div></div><div class="desc">Лёгкий набор OP-возможностей</div><button class="buy" data-name="LITE OP">Купить</button></div></article>
-    <article class="card"><img src="assets/overlord.jpg" alt="RCON"><div class="card-body"><div class="card-row"><div class="name">RCON</div><div class="price">199 ₽</div></div><div class="desc">Базовые RCON-возможности</div><button class="buy" data-name="RCON">Купить</button></div></article>
-  </div>
-</section>
-
-<section class="section" id="about">
-  <div class="section-head"><div><h2>Почему Zensky?</h2><div class="sub">Фиолетовый стиль, понятный магазин и быстрый доступ к привилегиям.</div></div></div>
-</section>
-</main>
-<footer class="footer" id="support">ZENSKY © 2026 • Поддержка проекта</footer>
-<div class="toast" id="toast"></div>
-<script>
-document.querySelectorAll('.buy').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    const toast=document.getElementById('toast');
-    toast.textContent='Вы выбрали привилегию '+btn.dataset.name;
-    toast.classList.add('show');
-    setTimeout(()=>toast.classList.remove('show'),2200);
-  });
-});
-</script>
-</body>
-</html><script src="script.js"></script>
+</div>
