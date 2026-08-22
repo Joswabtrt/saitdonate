@@ -14,7 +14,7 @@ const products = [
     { id: "13", easydonate_id: "13131", name: "ADMIN (ZENITH)", price: 1990, img: "assets/god.jpg" }
 ];
 
-const EASYDONATE_SHOP_ID = "УКАЖИТЕ_ЗДЕСЬ_ВАШ_SHOP_ID"; 
+const EASYDONATE_SHOP_ID = "158486"; // Ваш ID успешно привязан! 
 let currentSelectedProduct = null;
 const container = document.getElementById('rub-products');
 
