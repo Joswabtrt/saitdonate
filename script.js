@@ -60,8 +60,9 @@ window.handlePaymentSubmit = function(event) {
     const coupon = document.getElementById('promo-code').value.trim();
     if (!nickname) return;
 
-    // ИСПРАВЛЕНО: Рабочий адрес платежного шлюза EasyDonate Checkout в косых кавычках с корректной подстановкой переменных
-    let paymentUrl = `https://easydonate.ru{EASYDONATE_SHOP_ID}&customer=${encodeURIComponent(nickname)}&payment_method=sbp`;
+    // ИСПРАВЛЕНО: Указан точный адрес платежного шлюза EasyDonate Checkout с вашим Shop ID 158486
+    let paymentUrl = `https://easydonate.ru{encodeURIComponent(nickname)}&payment_method=sbp`;
+    
     paymentUrl += `&product_id=${currentSelectedProduct.easydonate_id}`;
     
     if (coupon) {
